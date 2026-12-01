@@ -4,9 +4,11 @@ import com.hotel.App;
 import com.hotel.model.DataStore;
 import com.hotel.model.Payment;
 import com.hotel.model.Reservation;
+
 import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;
+import java.util.Locale;
 import java.util.ResourceBundle;
 
 import javafx.fxml.FXML;
@@ -51,6 +53,9 @@ public class PaymentController implements Initializable {
     @FXML
     private Button backButton;
 
+    @FXML
+    private Button findReservationButton;
+
     // Current Reservation
     private Reservation currentReservation;
 
@@ -64,25 +69,45 @@ public class PaymentController implements Initializable {
                 "Debit Card"
         );
 
-        // Set button actions
-        clearButton.setOnAction(event -> clearForm());
+        // Button actions
+        findReservationButton.setOnAction(
+                event -> findReservation()
+        );
+
+        clearButton.setOnAction(
+                event -> clearForm()
+        );
 
         confirmPaymentButton.setOnAction(
                 event -> confirmPayment()
         );
 
         backButton.setOnAction(event -> {
+
             try {
+
                 App.setRoot("View/Dashboard");
+
             } catch (IOException e) {
-                showAlert("Navigation Error",
-                        "Unable to open Dashboard.");
+
+                showAlert(
+                        "Navigation Error",
+                        "Unable to open Dashboard."
+                );
+
             }
         });
+
+        // Initial form state
+        clearForm();
     }
 
-    // Set reservation information
+    // Set reservation information from Room Booking
     public void setReservation(Reservation reservation) {
+
+        if (reservation == null) {
+            return;
+        }
 
         currentReservation = reservation;
 
@@ -90,142 +115,275 @@ public class PaymentController implements Initializable {
                 String.valueOf(reservation.getReservationId())
         );
 
-        amountField.setText(
-                String.format(java.util.Locale.US, "%.2f",
-                        reservation.getTotalCost())
+        loadReservationInformation(reservation);
+    }
+
+    // Find reservation using Reservation ID
+    private void findReservation() {
+
+        String reservationText =
+                reservationIdField.getText().trim();
+
+        if (reservationText.isEmpty()) {
+
+            showAlert(
+                    "Validation Error",
+                    "Please enter Reservation ID."
+            );
+
+            return;
+        }
+
+        int reservationId;
+
+        try {
+
+            reservationId = Integer.parseInt(reservationText);
+
+            if (reservationId <= 0) {
+
+                showAlert(
+                        "Validation Error",
+                        "Reservation ID must be greater than zero."
+                );
+
+                return;
+            }
+
+        } catch (NumberFormatException e) {
+
+            showAlert(
+                    "Validation Error",
+                    "Reservation ID must be a valid number."
+            );
+
+            return;
+        }
+
+        // Search in DataStore
+        Reservation foundReservation = null;
+
+        for (Reservation reservation : DataStore.getReservations()) {
+
+            if (reservation.getReservationId() == reservationId) {
+
+                foundReservation = reservation;
+                break;
+            }
+        }
+
+        // Reservation not found
+        if (foundReservation == null) {
+
+            currentReservation = null;
+
+            clearPaymentInformation();
+
+            showAlert(
+                    "Reservation Not Found",
+                    "No reservation information is available for this ID."
+            );
+
+            return;
+        }
+
+        // Reservation found
+        currentReservation = foundReservation;
+
+        loadReservationInformation(foundReservation);
+
+        showAlert(
+                "Reservation Found",
+                "Reservation information loaded successfully."
+        );
+    }
+
+    // Load reservation information
+    private void loadReservationInformation(Reservation reservation) {
+
+        reservationIdField.setText(
+                String.valueOf(reservation.getReservationId())
         );
 
-        paymentDateField.setText(
-                LocalDate.now().toString()
+        amountField.setText(
+                String.format(
+                        Locale.US,
+                        "%.2f",
+                        reservation.getTotalCost()
+                )
         );
+
+        paymentDateField.clear();
+
+        paymentMethodComboBox.getSelectionModel().clearSelection();
 
         // Check payment status
-        if (isPaymentExists(reservation.getReservationId())) {
+        Payment existingPayment =
+                getPayment(reservation.getReservationId());
+
+        if (existingPayment != null) {
+
             paymentStatusLabel.setText("Paid");
+
+            paymentStatusLabel.setStyle(
+                    "-fx-text-fill: #228B22;"
+                    + "-fx-font-weight: bold;"
+            );
+
+            paymentDateField.setText(
+                    existingPayment.getPaymentDate().toString()
+            );
+
+            paymentMethodComboBox.setValue(
+                    existingPayment.getPaymentMethod()
+            );
+
+            confirmPaymentButton.setDisable(true);
+
         } else {
+
             paymentStatusLabel.setText("Pending");
+
+            paymentStatusLabel.setStyle(
+                    "-fx-text-fill: #B58B45;"
+                    + "-fx-font-weight: bold;"
+            );
+
+            confirmPaymentButton.setDisable(false);
         }
     }
 
-    // Check if payment already exists
-    private boolean isPaymentExists(int reservationId) {
+    // Get existing payment
+    private Payment getPayment(int reservationId) {
 
         for (Payment payment : DataStore.getPayments()) {
+
             if (payment.getReservationId() == reservationId) {
-                return true;
+
+                return payment;
             }
         }
 
-        return false;
+        return null;
     }
 
-    // Validate payment information
+    // Confirm Payment
     private void confirmPayment() {
 
-        String reservationId = reservationIdField.getText().trim();
-        String amountText = amountField.getText().trim();
-        String paymentMethod = paymentMethodComboBox.getValue();
-
         if (currentReservation == null) {
-            showAlert("Validation Error",
-                    "No reservation information is available.");
+
+            showAlert(
+                    "Validation Error",
+                    "Please find a reservation first."
+            );
+
             return;
         }
 
-        if (reservationId.isEmpty()) {
-            showAlert("Validation Error",
-                    "Reservation ID is missing.");
-            return;
-        }
+        String paymentMethod =
+                paymentMethodComboBox.getValue();
 
-        if (amountText.isEmpty()) {
-            showAlert("Validation Error",
-                    "Payment amount is missing.");
-            return;
-        }
+        if (paymentMethod == null || paymentMethod.isEmpty()) {
 
-        try {
-            int id = Integer.parseInt(reservationId);
+            showAlert(
+                    "Validation Error",
+                    "Please select a payment method."
+            );
 
-            if (id <= 0 || id != currentReservation.getReservationId()) {
-                showAlert("Validation Error",
-                        "Invalid reservation ID.");
-                return;
-            }
-
-        } catch (NumberFormatException e) {
-            showAlert("Validation Error",
-                    "Reservation ID must be a valid number.");
-            return;
-        }
-
-        double amount;
-
-        try {
-            amount = Double.parseDouble(amountText);
-
-            if (!Double.isFinite(amount) || amount <= 0) {
-                showAlert("Validation Error",
-                        "Payment amount must be greater than zero.");
-                return;
-            }
-
-        } catch (NumberFormatException e) {
-            showAlert("Validation Error",
-                    "Please enter a valid payment amount.");
-            return;
-        }
-
-        if (paymentMethod == null) {
-            showAlert("Validation Error",
-                    "Please select a payment method.");
             return;
         }
 
         // Check if payment already exists
-        if (isPaymentExists(currentReservation.getReservationId())) {
+        if (getPayment(currentReservation.getReservationId()) != null) {
+
             paymentStatusLabel.setText("Paid");
 
-            showAlert("Payment Information",
-                    "This reservation has already been paid.");
+            confirmPaymentButton.setDisable(true);
+
+            showAlert(
+                    "Payment Information",
+                    "This reservation has already been paid."
+            );
+
             return;
         }
 
-        // Create payment
+        // Get reservation amount
+        double amount = currentReservation.getTotalCost();
+
+        if (amount <= 0) {
+
+            showAlert(
+                    "Validation Error",
+                    "Invalid reservation amount."
+            );
+
+            return;
+        }
+
+        // Record actual payment date
+        LocalDate paymentDate = LocalDate.now();
+
+        // Generate payment ID
         int paymentId = DataStore.nextPaymentId();
 
+        // Create Payment
         Payment payment = new Payment(
                 paymentId,
                 currentReservation.getReservationId(),
                 amount,
-                LocalDate.now(),
+                paymentDate,
                 paymentMethod
         );
 
-        // Save payment
+        // Save Payment
         DataStore.addPayment(payment);
 
-        // Update payment status
+        // Update Payment Information
+        paymentDateField.setText(paymentDate.toString());
+
         paymentStatusLabel.setText("Paid");
 
-        paymentDateField.setText(
-                LocalDate.now().toString()
+        paymentStatusLabel.setStyle(
+                "-fx-text-fill: #228B22;"
+                + "-fx-font-weight: bold;"
         );
 
-        showAlert("Payment Successful",
-                "Payment has been completed successfully.");
+        confirmPaymentButton.setDisable(true);
+
+        showAlert(
+                "Payment Successful",
+                "Payment has been completed successfully."
+        );
     }
 
     // Clear payment fields
     private void clearForm() {
 
+        currentReservation = null;
+
         reservationIdField.clear();
+
+        clearPaymentInformation();
+    }
+
+    // Clear payment information
+    private void clearPaymentInformation() {
+
         amountField.clear();
+
         paymentDateField.clear();
 
         paymentMethodComboBox.getSelectionModel().clearSelection();
 
         paymentStatusLabel.setText("Pending");
+
+        paymentStatusLabel.setStyle(
+                "-fx-text-fill: #B58B45;"
+                + "-fx-font-weight: bold;"
+        );
+
+        confirmPaymentButton.setDisable(false);
     }
 
     // Display alert messages
@@ -234,7 +392,9 @@ public class PaymentController implements Initializable {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
 
         alert.setTitle(title);
+
         alert.setHeaderText(null);
+
         alert.setContentText(message);
 
         alert.showAndWait();

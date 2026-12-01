@@ -100,8 +100,18 @@
 
     <TextField fx:id="reservationIdField"
                promptText="Reservation ID"
-               editable="false"
-               maxWidth="Infinity"/>
+               editable="true"
+               maxWidth="Infinity"
+    HBox.hgrow="ALWAYS"/>
+     <Button fx:id="findReservationButton"
+            text="Find"
+            prefWidth="90.0"
+            style="-fx-background-color: #D4AF37;
+                   -fx-text-fill: #FFFFFF;
+                   -fx-font-weight: bold;
+                   -fx-background-radius: 6;
+                   -fx-cursor: hand;"/>
+     
 
     <Label text="Payment Amount (SAR)"
            style="-fx-text-fill: #374151;
