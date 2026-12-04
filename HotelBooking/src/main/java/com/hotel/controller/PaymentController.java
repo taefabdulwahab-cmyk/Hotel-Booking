@@ -18,7 +18,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-
+import javafx.scene.control.TextArea;
 /**
  * Author: Taif Abdulwahab
  */
@@ -58,7 +58,8 @@ public class PaymentController implements Initializable {
 
     // Current Reservation
     private Reservation currentReservation;
-
+@FXML
+private TextArea paymentNotesField;
     @Override
     public void initialize(URL url, ResourceBundle rb) {
 
@@ -327,14 +328,16 @@ public class PaymentController implements Initializable {
         // Generate payment ID
         int paymentId = DataStore.nextPaymentId();
 
-        // Create Payment
-        Payment payment = new Payment(
-                paymentId,
-                currentReservation.getReservationId(),
-                amount,
-                paymentDate,
-                paymentMethod
-        );
+        String paymentNotes = paymentNotesField.getText().trim();//هنا*******
+
+Payment payment = new Payment(
+        paymentId,
+        currentReservation.getReservationId(),
+        amount,
+        paymentDate,
+        paymentMethod,
+        paymentNotes
+);
 
         // Save Payment
         DataStore.addPayment(payment);
@@ -365,6 +368,7 @@ public class PaymentController implements Initializable {
         reservationIdField.clear();
 
         clearPaymentInformation();
+        
     }
 
     // Clear payment information
@@ -384,6 +388,7 @@ public class PaymentController implements Initializable {
         );
 
         confirmPaymentButton.setDisable(false);
+        paymentNotesField.clear(); //هنا************
     }
 
     // Display alert messages
