@@ -23,27 +23,31 @@ import javafx.scene.control.ListView;
 
 public class DashboardController implements Initializable {
 
+    // The number cards and the report list on the Dashboard screen
+    // (each name matches an fx:id in Dashboard.fxml)
     @FXML private Label availableLabel;
     @FXML private Label bookedLabel;
     @FXML private Label reservationsLabel;
     @FXML private Label revenueLabel;
     @FXML private ListView<String> reportList;
 
+    // The buttons that open the other windows
     @FXML private Button roomsButton;
     @FXML private Button bookingButton;
     @FXML private Button reservationsButton;
     @FXML private Button paymentButton;
     @FXML private Button logoutButton;
 
-    // Predicate: is the room available?
+    // The condition "this room is available", reused to count available and booked rooms
     private final Predicate<Room> isAvailable = Room::isAvailable;
 
+    // When the Dashboard opens: show the numbers and the report,
+    // then make each button open its window
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         loadStatistics();
         loadRoomsByTypeReport();
 
-        // Buttons open the other windows (lambda handlers)
         roomsButton.setOnAction(e -> openWindow("View/Rooms"));
         bookingButton.setOnAction(e -> openWindow("View/RoomBooking"));
         reservationsButton.setOnAction(e -> openWindow("View/Reservations"));
@@ -51,7 +55,8 @@ public class DashboardController implements Initializable {
         logoutButton.setOnAction(e -> openWindow("View/Login"));
     }
 
-    // Summary numbers (Stream API)
+    // Fills the 4 number cards: available rooms, booked rooms,
+    // number of reservations, and total revenue from all payments
     private void loadStatistics() {
         long available = DataStore.getRooms().stream().filter(isAvailable).count();
         long booked = DataStore.getRooms().stream().filter(isAvailable.negate()).count();
@@ -61,11 +66,12 @@ public class DashboardController implements Initializable {
 
         availableLabel.setText(String.valueOf(available));
         bookedLabel.setText(String.valueOf(booked));
-         reservationsLabel.setText(String.valueOf(DataStore.getReservations().size()));
+        reservationsLabel.setText(String.valueOf(DataStore.getReservations().size()));
         revenueLabel.setText(String.format(Locale.US, "%.2f", revenue));
     }
 
-    // Report: rooms per type (Collectors)
+    // Builds the "Rooms by Type" report: how many rooms of each type
+    // (example: Single: 1 room(s), Double: 1 room(s), Suite: 1 room(s))
     private void loadRoomsByTypeReport() {
         Map<String, Long> roomsByType = DataStore.getRooms().stream()
                 .collect(Collectors.groupingBy(Room::getType, TreeMap::new, Collectors.counting()));
@@ -75,12 +81,14 @@ public class DashboardController implements Initializable {
                         .map(en -> en.getKey() + ": " + en.getValue() + " room(s)")
                         .collect(Collectors.toList())));
 
+        // If there are no rooms yet, show a message instead of an empty list
         if (roomsByType.isEmpty()) {
             reportList.setItems(FXCollections.observableArrayList("No rooms added yet"));
         }
     }
 
-    // Open a window; show an alert if it is not available
+    // Moves to another window (used by all the buttons)
+    // If that window can't be opened, the user sees a warning instead of a crash
     private void openWindow(String fxmlName) {
         try {
             App.setRoot(fxmlName);
@@ -90,6 +98,7 @@ public class DashboardController implements Initializable {
         }
     }
 
+    // Shows a simple warning message box to the user
     private void showAlert(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.WARNING);
         alert.setTitle(title);
