@@ -38,17 +38,22 @@ public class App extends Application {
         scene.setRoot(root);
     }
 
-    // Opens the Payment window and sends it the reservation that was just created
+    // Opens the Payment screen for the selected reservation
     public static void showPayment(Reservation reservation) throws IOException {
+
+        // Load the Payment FXML file
         FXMLLoader loader = new FXMLLoader(App.class.getResource("View/Payment.fxml"));
 
-        // Load the FXML (this also runs initialize() in PaymentController)
+        // Load the FXML layout (this also runs initialize() in PaymentController)
         Parent root = loader.load();
 
-        // Get the controller and pass the reservation data to it
+        // Get the PaymentController instance
         PaymentController controller = loader.getController();
+
+        // Pass the selected reservation to the PaymentController
         controller.setReservation(reservation);
 
+        // Display the Payment screen
         scene.setRoot(root);
     }
 
@@ -57,4 +62,3 @@ public class App extends Application {
         launch(args);
     }
 }
-

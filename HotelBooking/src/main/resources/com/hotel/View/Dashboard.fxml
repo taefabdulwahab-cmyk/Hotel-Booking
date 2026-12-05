@@ -10,96 +10,244 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="650.0" prefWidth="1000.0" style="-fx-background-color: #FFFFFF;"
-            xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1"
+<!-- Main layout of the Dashboard screen -->
+<BorderPane prefHeight="650.0" prefWidth="1000.0"
+            style="-fx-background-color: #FFFFFF;"
+            xmlns="http://javafx.com/javafx/13"
+            xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.hotel.controller.DashboardController">
 
+    <!-- Sidebar -->
     <left>
-        <VBox prefWidth="230.0" spacing="12.0" style="-fx-background-color: #1F3B57;">
+        <VBox prefWidth="230.0" spacing="12.0"
+              style="-fx-background-color: #1F3B57;">
+
+            <!-- Sidebar spacing -->
             <padding>
-                <Insets top="30.0" right="20.0" bottom="30.0" left="20.0" />
+                <Insets top="30.0" right="20.0"
+                        bottom="30.0" left="20.0"/>
             </padding>
-            <Label text="Hotel Booking" wrapText="true"
-                   style="-fx-text-fill: #FFFFFF; -fx-font-family: System; -fx-font-size: 30; -fx-font-weight: bold;" />
-            <Region maxWidth="60.0" minHeight="3.0" prefHeight="3.0" style="-fx-background-color: #D4AF37;" />
-            <Label text="Dashboard" wrapText="true"
-                   style="-fx-text-fill: #C7D3E0; -fx-font-family: System; -fx-font-size: 13;" />
-            <Region VBox.vgrow="ALWAYS" />
-            <Button fx:id="logoutButton" maxWidth="Infinity" text="Logout"
-                    style="-fx-background-color: #FFFFFF; -fx-text-fill: #1F3B57; -fx-font-family: System; -fx-font-size: 15; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" />
+
+            <!-- Hotel name -->
+            <Label text="Hotel Booking"
+                   wrapText="true"
+                   style="-fx-text-fill: #FFFFFF;
+                          -fx-font-family: System;
+                          -fx-font-size: 30;
+                          -fx-font-weight: bold;"/>
+
+            <!-- Decorative separator -->
+            <Region maxWidth="60.0"
+                    minHeight="3.0"
+                    prefHeight="3.0"
+                    style="-fx-background-color: #D4AF37;"/>
+
+            <!-- Current page name -->
+            <Label text="Dashboard"
+                   wrapText="true"
+                   style="-fx-text-fill: #C7D3E0;
+                          -fx-font-family: System;
+                          -fx-font-size: 13;"/>
+
+            <!-- Empty space before the logout button -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Logout button (goes back to the Login screen) -->
+            <Button fx:id="logoutButton" text="Logout"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: #FFFFFF;
+                           -fx-text-fill: #1F3B57;
+                           -fx-font-family: System;
+                           -fx-font-size: 15;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 6;
+                           -fx-cursor: hand;"/>
+
         </VBox>
     </left>
 
+    <!-- Main Content -->
     <center>
         <VBox spacing="14.0">
+
+            <!-- Main content spacing -->
             <padding>
-                <Insets top="25.0" right="30.0" bottom="25.0" left="30.0" />
+                <Insets top="25.0" right="30.0"
+                        bottom="25.0" left="30.0"/>
             </padding>
 
+            <!-- Page title -->
             <Label text="Dashboard"
-                   style="-fx-text-fill: #1F3B57; -fx-font-family: System; -fx-font-size: 22; -fx-font-weight: bold;" />
-            <Label text="Overview of rooms, reservations and revenue"
-                   style="-fx-text-fill: #5B6474; -fx-font-family: System; -fx-font-size: 13;" />
+                   style="-fx-text-fill: #1F3B57;
+                          -fx-font-family: System;
+                          -fx-font-size: 22;
+                          -fx-font-weight: bold;"/>
 
+            <!-- Short description of the page -->
+            <Label text="Overview of rooms, reservations and revenue"
+                   style="-fx-text-fill: #5B6474;
+                          -fx-font-family: System;
+                          -fx-font-size: 13;"/>
+
+            <!-- Summary cards (numbers are filled by DashboardController) -->
             <HBox spacing="15.0">
-                <VBox spacing="4.0" HBox.hgrow="ALWAYS" style="-fx-background-color: #F3F6FA; -fx-background-radius: 6;">
+
+                <!-- Card: available rooms -->
+                <VBox spacing="4.0"
+                      HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: #F3F6FA;
+                             -fx-background-radius: 6;">
                     <padding>
-                        <Insets top="14.0" right="14.0" bottom="14.0" left="14.0" />
+                        <Insets top="14.0" right="14.0"
+                                bottom="14.0" left="14.0"/>
                     </padding>
                     <Label text="Available Rooms"
-                           style="-fx-text-fill: #374151; -fx-font-family: System; -fx-font-size: 13; -fx-font-weight: bold;" />
+                           style="-fx-text-fill: #374151;
+                                  -fx-font-family: System;
+                                  -fx-font-size: 13;
+                                  -fx-font-weight: bold;"/>
                     <Label fx:id="availableLabel" text="0"
-                           style="-fx-text-fill: #1F3B57; -fx-font-family: System; -fx-font-size: 22; -fx-font-weight: bold;" />
+                           style="-fx-text-fill: #1F3B57;
+                                  -fx-font-family: System;
+                                  -fx-font-size: 22;
+                                  -fx-font-weight: bold;"/>
                 </VBox>
-                <VBox spacing="4.0" HBox.hgrow="ALWAYS" style="-fx-background-color: #F3F6FA; -fx-background-radius: 6;">
+
+                <!-- Card: booked rooms -->
+                <VBox spacing="4.0"
+                      HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: #F3F6FA;
+                             -fx-background-radius: 6;">
                     <padding>
-                        <Insets top="14.0" right="14.0" bottom="14.0" left="14.0" />
+                        <Insets top="14.0" right="14.0"
+                                bottom="14.0" left="14.0"/>
                     </padding>
                     <Label text="Booked Rooms"
-                           style="-fx-text-fill: #374151; -fx-font-family: System; -fx-font-size: 13; -fx-font-weight: bold;" />
+                           style="-fx-text-fill: #374151;
+                                  -fx-font-family: System;
+                                  -fx-font-size: 13;
+                                  -fx-font-weight: bold;"/>
                     <Label fx:id="bookedLabel" text="0"
-                           style="-fx-text-fill: #1F3B57; -fx-font-family: System; -fx-font-size: 22; -fx-font-weight: bold;" />
+                           style="-fx-text-fill: #1F3B57;
+                                  -fx-font-family: System;
+                                  -fx-font-size: 22;
+                                  -fx-font-weight: bold;"/>
                 </VBox>
-                <VBox spacing="4.0" HBox.hgrow="ALWAYS" style="-fx-background-color: #F3F6FA; -fx-background-radius: 6;">
+
+                <!-- Card: number of reservations -->
+                <VBox spacing="4.0"
+                      HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: #F3F6FA;
+                             -fx-background-radius: 6;">
                     <padding>
-                        <Insets top="14.0" right="14.0" bottom="14.0" left="14.0" />
+                        <Insets top="14.0" right="14.0"
+                                bottom="14.0" left="14.0"/>
                     </padding>
                     <Label text="Reservations"
-                           style="-fx-text-fill: #374151; -fx-font-family: System; -fx-font-size: 13; -fx-font-weight: bold;" />
+                           style="-fx-text-fill: #374151;
+                                  -fx-font-family: System;
+                                  -fx-font-size: 13;
+                                  -fx-font-weight: bold;"/>
                     <Label fx:id="reservationsLabel" text="0"
-                           style="-fx-text-fill: #1F3B57; -fx-font-family: System; -fx-font-size: 22; -fx-font-weight: bold;" />
+                           style="-fx-text-fill: #1F3B57;
+                                  -fx-font-family: System;
+                                  -fx-font-size: 22;
+                                  -fx-font-weight: bold;"/>
                 </VBox>
-                <VBox spacing="4.0" HBox.hgrow="ALWAYS" style="-fx-background-color: #F3F6FA; -fx-background-radius: 6;">
+
+                <!-- Card: total revenue -->
+                <VBox spacing="4.0"
+                      HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: #F3F6FA;
+                             -fx-background-radius: 6;">
                     <padding>
-                        <Insets top="14.0" right="14.0" bottom="14.0" left="14.0" />
+                        <Insets top="14.0" right="14.0"
+                                bottom="14.0" left="14.0"/>
                     </padding>
                     <Label text="Revenue (SAR)"
-                           style="-fx-text-fill: #374151; -fx-font-family: System; -fx-font-size: 13; -fx-font-weight: bold;" />
+                           style="-fx-text-fill: #374151;
+                                  -fx-font-family: System;
+                                  -fx-font-size: 13;
+                                  -fx-font-weight: bold;"/>
                     <Label fx:id="revenueLabel" text="0.00"
-                           style="-fx-text-fill: #B58B45; -fx-font-family: System; -fx-font-size: 22; -fx-font-weight: bold;" />
+                           style="-fx-text-fill: #B58B45;
+                                  -fx-font-family: System;
+                                  -fx-font-size: 22;
+                                  -fx-font-weight: bold;"/>
                 </VBox>
             </HBox>
 
-            <Separator />
+            <Separator/>
 
+            <!-- Quick access title -->
             <Label text="Quick Access"
-                   style="-fx-text-fill: #1F3B57; -fx-font-family: System; -fx-font-size: 16; -fx-font-weight: bold;" />
+                   style="-fx-text-fill: #1F3B57;
+                          -fx-font-family: System;
+                          -fx-font-size: 16;
+                          -fx-font-weight: bold;"/>
+
+            <!-- Buttons that open the other windows -->
             <HBox spacing="10.0">
-                <Button fx:id="roomsButton" prefWidth="170.0" text="Rooms"
-                        style="-fx-background-color: #1F3B57; -fx-text-fill: #FFFFFF; -fx-font-family: System; -fx-font-size: 15; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" />
-                <Button fx:id="bookingButton" prefWidth="170.0" text="Room Booking"
-                        style="-fx-background-color: #1F3B57; -fx-text-fill: #FFFFFF; -fx-font-family: System; -fx-font-size: 15; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" />
-                <Button fx:id="reservationsButton" prefWidth="170.0" text="Reservations"
-                        style="-fx-background-color: #1F3B57; -fx-text-fill: #FFFFFF; -fx-font-family: System; -fx-font-size: 15; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" />
-                <Button fx:id="paymentButton" prefWidth="170.0" text="Payment"
-                        style="-fx-background-color: #1F3B57; -fx-text-fill: #FFFFFF; -fx-font-family: System; -fx-font-size: 15; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" />
+
+                <!-- Opens the Rooms window -->
+                <Button fx:id="roomsButton" text="Rooms"
+                        prefWidth="170.0"
+                        style="-fx-background-color: #1F3B57;
+                               -fx-text-fill: #FFFFFF;
+                               -fx-font-family: System;
+                               -fx-font-size: 15;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 6;
+                               -fx-cursor: hand;"/>
+
+                <!-- Opens the Room Booking window -->
+                <Button fx:id="bookingButton" text="Room Booking"
+                        prefWidth="170.0"
+                        style="-fx-background-color: #1F3B57;
+                               -fx-text-fill: #FFFFFF;
+                               -fx-font-family: System;
+                               -fx-font-size: 15;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 6;
+                               -fx-cursor: hand;"/>
+
+                <!-- Opens the Reservations window -->
+                <Button fx:id="reservationsButton" text="Reservations"
+                        prefWidth="170.0"
+                        style="-fx-background-color: #1F3B57;
+                               -fx-text-fill: #FFFFFF;
+                               -fx-font-family: System;
+                               -fx-font-size: 15;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 6;
+                               -fx-cursor: hand;"/>
+
+                <!-- Opens the Payment window -->
+                <Button fx:id="paymentButton" text="Payment"
+                        prefWidth="170.0"
+                        style="-fx-background-color: #1F3B57;
+                               -fx-text-fill: #FFFFFF;
+                               -fx-font-family: System;
+                               -fx-font-size: 15;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 6;
+                               -fx-cursor: hand;"/>
             </HBox>
 
-            <Separator />
+            <Separator/>
 
+            <!-- Report title -->
             <Label text="Rooms by Type"
-                   style="-fx-text-fill: #1F3B57; -fx-font-family: System; -fx-font-size: 16; -fx-font-weight: bold;" />
-            <ListView fx:id="reportList" VBox.vgrow="ALWAYS" style="-fx-font-size: 13;" />
+                   style="-fx-text-fill: #1F3B57;
+                          -fx-font-family: System;
+                          -fx-font-size: 16;
+                          -fx-font-weight: bold;"/>
+
+            <!-- Report list (filled by DashboardController) -->
+            <ListView fx:id="reportList"
+                      VBox.vgrow="ALWAYS"
+                      style="-fx-font-size: 13;"/>
+
         </VBox>
     </center>
 </BorderPane>

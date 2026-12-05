@@ -82,6 +82,7 @@ public class ReservationController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
 
+        // Connect the table columns to the data of each reservation.
         reservationIdColumn.setCellValueFactory(data
                 -> new ReadOnlyObjectWrapper<>(
                         data.getValue().getReservationId()));
@@ -111,8 +112,10 @@ public class ReservationController implements Initializable {
                         data.getValue().getTotalCost()));
 
         // Load reservations
+        // Get existing reservations from DataStore and show them in the table.
         reservations.setAll(DataStore.getReservations());
 
+        // FilteredList changes what we see, not the original saved data.
         filteredReservations
                 = new FilteredList<>(reservations, r -> true);
 
@@ -123,11 +126,13 @@ public class ReservationController implements Initializable {
         paymentNotesArea.clear();
 
         // Search by reservation ID
+        // Live search: run the search method whenever the text changes.
         searchField.textProperty().addListener(
                 (obs, oldValue, newValue)
                 -> searchReservations(newValue));
 
         // Show reservation details when selected
+        // Selecting a row fills its dates and displays related payment notes.
         reservationTable.getSelectionModel()
                 .selectedItemProperty()
                 .addListener((obs, oldValue, selected) -> {
@@ -154,6 +159,7 @@ public class ReservationController implements Initializable {
 
         int reservationId = reservation.getReservationId();
 
+        // Match payments by reservation ID and collect their non-empty notes.
         String notes = DataStore.getPayments().stream()
                 .filter(payment
                         -> payment.getReservationId() == reservationId)
@@ -177,6 +183,7 @@ public class ReservationController implements Initializable {
         String search = keyword == null
                 ? "" : keyword.trim();
 
+        // Show all reservations for empty search; otherwise match the ID.
         filteredReservations.setPredicate(reservation -> {
 
             if (search.isEmpty()) {
@@ -207,6 +214,7 @@ public class ReservationController implements Initializable {
             return;
         }
 
+        // Read the new check-in and check-out dates entered by the user.
         LocalDate checkIn = checkInDatePicker.getValue();
         LocalDate checkOut = checkOutDatePicker.getValue();
 
@@ -216,6 +224,7 @@ public class ReservationController implements Initializable {
             return;
         }
 
+        // The check-out date must be later than the check-in date.
         if (!checkOut.isAfter(checkIn)) {
             showAlert("Validation Error",
                     "Check-out date must be after check-in date.");
@@ -223,6 +232,7 @@ public class ReservationController implements Initializable {
         }
 
         // Find the room
+        // Find the booked room so we can recalculate its price.
         Room room = DataStore.getRooms().stream()
                 .filter(r -> r.getRoomNumber()
                 == selected.getRoomNumber())
@@ -236,6 +246,7 @@ public class ReservationController implements Initializable {
         }
 
         // Check overlapping reservations
+        // Skip this same reservation, other rooms, and cancelled bookings.
         for (Reservation other : DataStore.getReservations()) {
 
             if (other.getReservationId()
@@ -246,6 +257,7 @@ public class ReservationController implements Initializable {
                 continue;
             }
 
+            // These two conditions detect overlapping date ranges.
             if (checkIn.isBefore(other.getCheckOutDate())
                     && checkOut.isAfter(other.getCheckInDate())) {
 
@@ -256,12 +268,14 @@ public class ReservationController implements Initializable {
         }
 
         // Calculate updated cost
+        // New cost = number of nights multiplied by the room price.
         long nights = ChronoUnit.DAYS.between(
                 checkIn, checkOut);
 
         double totalCost = nights * room.getPricePerNight();
 
         // Update reservation
+        // Apply the validated changes to the selected reservation.
         selected.setCheckInDate(checkIn);
         selected.setCheckOutDate(checkOut);
         selected.setTotalCost(totalCost);
@@ -294,6 +308,7 @@ public class ReservationController implements Initializable {
         }
 
         // Confirm cancellation
+        // Ask for confirmation before cancelling a reservation.
         Alert confirmation = new Alert(
                 Alert.AlertType.CONFIRMATION);
 
@@ -308,6 +323,7 @@ public class ReservationController implements Initializable {
         }
 
         // Change reservation status
+        // Keep the reservation record; only mark its status as cancelled.
         selected.setStatus("Cancelled");
 
         DataStore.saveAll();
@@ -322,6 +338,7 @@ public class ReservationController implements Initializable {
 
         String status = reservation.getStatus();
 
+        // Accept both English spellings, regardless of letter case.
         return "Cancelled".equalsIgnoreCase(status)
                 || "Canceled".equalsIgnoreCase(status);
     }
@@ -330,6 +347,7 @@ public class ReservationController implements Initializable {
     @FXML
     private void handleClear() {
 
+        // Clear fields and selection only; saved reservations stay unchanged.
         searchField.clear();
 
         reservationTable.getSelectionModel()
@@ -345,6 +363,7 @@ public class ReservationController implements Initializable {
     private void handleBack() {
 
         try {
+            // Return to the Dashboard screen.
             App.setRoot("View/Dashboard");
 
         } catch (IOException | RuntimeException e) {
