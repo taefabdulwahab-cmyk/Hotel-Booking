@@ -34,14 +34,22 @@ public class App extends Application {
         scene.setRoot(root);
     }
     
-    public static void showPayment(Reservation reservation) throws IOException {
+    // Opens the Payment screen for the selected reservation
+public static void showPayment(Reservation reservation) throws IOException {
+
+    // Load the Payment FXML file
     FXMLLoader loader = new FXMLLoader(App.class.getResource("View/Payment.fxml"));
 
+    // Load the FXML layout
     Parent root = loader.load();
 
+    // Get the PaymentController instance
     PaymentController controller = loader.getController();
+
+    // Pass the selected reservation to the PaymentController
     controller.setReservation(reservation);
 
+    // Display the Payment screen
     scene.setRoot(root);
 }
 

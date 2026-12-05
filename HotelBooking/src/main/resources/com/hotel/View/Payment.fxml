@@ -29,6 +29,7 @@
                         bottom="30.0" left="20.0"/>
             </padding>
 
+            <!-- Application name -->
             <Label text="Hotel Booking"
                    wrapText="true"
                    style="-fx-text-fill: #FFFFFF;
@@ -36,18 +37,22 @@
                           -fx-font-size: 30;
                           -fx-font-weight: bold;"/>
 
+            <!-- Decorative separator -->
             <Region maxWidth="60.0"
                     minHeight="3.0"
                     prefHeight="3.0"
                     style="-fx-background-color: #D4AF37;"/>
 
+            <!-- Current page name -->
             <Label text="Payment"
                    style="-fx-text-fill: #C7D3E0;
                           -fx-font-family: System;
                           -fx-font-size: 13;"/>
 
+            <!-- Push the Back button to the bottom of the sidebar -->
             <Region VBox.vgrow="ALWAYS"/>
 
+            <!-- Navigate back to the Dashboard -->
             <Button fx:id="backButton"
                     text="Back to Dashboard"
                     maxWidth="Infinity"
@@ -71,7 +76,7 @@
                         bottom="25.0" left="30.0"/>
             </padding>
 
-            <!-- Page Title -->
+            <!-- Page title and description -->
             <Label text="Payment"
                    style="-fx-text-fill: #1F3B57;
                           -fx-font-family: System;
@@ -85,60 +90,65 @@
 
             <Separator/>
 
-            <!-- Payment Information -->
+            <!-- Payment Information Section -->
             <Label text="Payment Information"
                    style="-fx-text-fill: #1F3B57;
                           -fx-font-family: System;
                           -fx-font-size: 16;
                           -fx-font-weight: bold;"/>
 
+            <!-- Reservation ID and payment details -->
             <VBox spacing="6.0">
 
-    <Label text="Reservation ID"
-           style="-fx-text-fill: #374151;
-                  -fx-font-size: 13;
-                  -fx-font-weight: bold;"/>
+                <Label text="Reservation ID"
+                       style="-fx-text-fill: #374151;
+                              -fx-font-size: 13;
+                              -fx-font-weight: bold;"/>
 
-    <TextField fx:id="reservationIdField"
-               promptText="Reservation ID"
-               editable="true"
-               maxWidth="Infinity"
-    HBox.hgrow="ALWAYS"/>
-     <Button fx:id="findReservationButton"
-            text="Find"
-            prefWidth="90.0"
-            style="-fx-background-color: #D4AF37;
-                   -fx-text-fill: #FFFFFF;
-                   -fx-font-weight: bold;
-                   -fx-background-radius: 6;
-                   -fx-cursor: hand;"/>
-     
+                <!-- Enter the Reservation ID to search for a booking -->
+                <TextField fx:id="reservationIdField"
+                           promptText="Reservation ID"
+                           editable="true"
+                           maxWidth="Infinity"
+                           HBox.hgrow="ALWAYS"/>
 
-    <Label text="Payment Amount (SAR)"
-           style="-fx-text-fill: #374151;
-                  -fx-font-size: 13;
-                  -fx-font-weight: bold;"/>
+                <!-- Search for the reservation -->
+                <Button fx:id="findReservationButton"
+                        text="Find"
+                        prefWidth="90.0"
+                        style="-fx-background-color: #D4AF37;
+                               -fx-text-fill: #FFFFFF;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 6;
+                               -fx-cursor: hand;"/>
 
-    <TextField fx:id="amountField"
-               promptText="Payment amount"
-               editable="false"
-               maxWidth="Infinity"/>
+                <!-- Display the reservation amount -->
+                <Label text="Payment Amount (SAR)"
+                       style="-fx-text-fill: #374151;
+                              -fx-font-size: 13;
+                              -fx-font-weight: bold;"/>
 
-    <Label text="Payment Date"
-           style="-fx-text-fill: #374151;
-                  -fx-font-size: 13;
-                  -fx-font-weight: bold;"/>
+                <TextField fx:id="amountField"
+                           promptText="Payment amount"
+                           editable="false"
+                           maxWidth="Infinity"/>
 
-    <TextField fx:id="paymentDateField"
-               promptText="Payment date"
-               editable="false"
-               maxWidth="Infinity"/>
+                <!-- Display the actual payment date -->
+                <Label text="Payment Date"
+                       style="-fx-text-fill: #374151;
+                              -fx-font-size: 13;
+                              -fx-font-weight: bold;"/>
 
-</VBox>
+                <TextField fx:id="paymentDateField"
+                           promptText="Payment date"
+                           editable="false"
+                           maxWidth="Infinity"/>
+
+            </VBox>
 
             <Separator/>
 
-            <!-- Payment Method -->
+            <!-- Payment Method Section -->
             <Label text="Payment Method"
                    style="-fx-text-fill: #1F3B57;
                           -fx-font-family: System;
@@ -151,15 +161,15 @@
                           -fx-font-size: 13;
                           -fx-font-weight: bold;"/>
 
+            <!-- Select the method used to complete the payment -->
             <ComboBox fx:id="paymentMethodComboBox"
                       promptText="Select payment method"
                       maxWidth="Infinity"
                       style="-fx-font-size: 13;"/>
 
             <Separator/>
-            
 
-            <!-- Payment Status -->
+            <!-- Payment Status Section -->
             <HBox alignment="CENTER_LEFT" spacing="10.0">
 
                 <Label text="Payment Status:"
@@ -168,28 +178,31 @@
                               -fx-font-size: 13;
                               -fx-font-weight: bold;"/>
 
+                <!-- Display whether the payment is Pending or Paid -->
                 <Label fx:id="paymentStatusLabel"
                        text="Pending"
                        style="-fx-text-fill: #B58B45;
                               -fx-font-family: System;
                               -fx-font-size: 13;
                               -fx-font-weight: bold;"/>
-                            <!-- Payment Notes -->
 
-    <TextArea fx:id="paymentNotesField"
-          promptText="Enter additional payment notes..."
-          prefHeight="30.0"
-          maxWidth="Infinity"
-          wrapText="true"
-          style="-fx-font-size: 13;"/>
+                <!-- Enter additional notes about the payment -->
+                <TextArea fx:id="paymentNotesField"
+                          promptText="Enter additional payment notes..."
+                          prefHeight="30.0"
+                          maxWidth="Infinity"
+                          wrapText="true"
+                          style="-fx-font-size: 13;"/>
 
             </HBox>
 
+            <!-- Push the action buttons to the bottom -->
             <Region VBox.vgrow="ALWAYS"/>
 
             <!-- Action Buttons -->
             <HBox alignment="CENTER_RIGHT" spacing="10.0">
 
+                <!-- Confirm and save the payment -->
                 <Button fx:id="confirmPaymentButton"
                         text="Confirm Payment"
                         prefWidth="160.0"
@@ -201,6 +214,7 @@
                                -fx-background-radius: 6;
                                -fx-cursor: hand;"/>
 
+                <!-- Clear all payment form fields -->
                 <Button fx:id="clearButton"
                         text="Clear"
                         prefWidth="110.0"

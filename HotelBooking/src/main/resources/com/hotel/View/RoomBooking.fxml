@@ -14,6 +14,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
+<!-- Main layout of the Room Booking screen -->
 <BorderPane prefHeight="650.0" prefWidth="1000.0"
             style="-fx-background-color: #FFFFFF;"
             xmlns="http://javafx.com/javafx/13"
@@ -25,11 +26,13 @@
         <VBox prefWidth="230.0" spacing="12.0"
               style="-fx-background-color: #1F3B57;">
 
+            <!-- Sidebar spacing -->
             <padding>
                 <Insets top="30.0" right="20.0"
                         bottom="30.0" left="20.0"/>
             </padding>
 
+            <!-- Hotel name -->
             <Label text="Hotel Booking"
                    wrapText="true"
                    style="-fx-text-fill: #FFFFFF;
@@ -37,19 +40,23 @@
                           -fx-font-size: 30;
                           -fx-font-weight: bold;"/>
 
+            <!-- Decorative separator -->
             <Region maxWidth="60.0"
                     minHeight="3.0"
                     prefHeight="3.0"
                     style="-fx-background-color: #D4AF37;"/>
 
+            <!-- Current page name -->
             <Label text="Room Booking"
                    wrapText="true"
                    style="-fx-text-fill: #C7D3E0;
                           -fx-font-family: System;
                           -fx-font-size: 13;"/>
 
+            <!-- Empty space before the back button -->
             <Region VBox.vgrow="ALWAYS"/>
 
+            <!-- Button to return to the dashboard -->
             <Button fx:id="backButton" text="Back to Dashboard"
                     maxWidth="Infinity"
                     style="-fx-background-color: #FFFFFF;
@@ -67,6 +74,7 @@
     <center>
         <VBox spacing="14.0">
 
+            <!-- Main content spacing -->
             <padding>
                 <Insets top="25.0" right="30.0"
                         bottom="25.0" left="30.0"/>
@@ -79,6 +87,7 @@
                           -fx-font-size: 22;
                           -fx-font-weight: bold;"/>
 
+            <!-- Page description -->
             <Label text="Create and manage room bookings"
                    style="-fx-text-fill: #5B6474;
                           -fx-font-family: System;
@@ -91,32 +100,36 @@
                           -fx-font-size: 16;
                           -fx-font-weight: bold;"/>
 
-           <VBox spacing="6.0">
+            <!-- Guest name and phone number fields -->
+            <VBox spacing="6.0">
 
-    <Label text="Guest Name"
-           style="-fx-text-fill: #374151;
-                  -fx-font-family: System;
-                  -fx-font-size: 13;
-                  -fx-font-weight: bold;"/>
+                <!-- Guest name input -->
+                <Label text="Guest Name"
+                       style="-fx-text-fill: #374151;
+                              -fx-font-family: System;
+                              -fx-font-size: 13;
+                              -fx-font-weight: bold;"/>
 
-    <TextField fx:id="guestNameField"
-               promptText="Enter guest name"
-               maxWidth="Infinity"
-               style="-fx-font-size: 13;"/>
+                <TextField fx:id="guestNameField"
+                           promptText="Enter guest name"
+                           maxWidth="Infinity"
+                           style="-fx-font-size: 13;"/>
 
-    <Label text="Phone Number"
-           style="-fx-text-fill: #374151;
-                  -fx-font-family: System;
-                  -fx-font-size: 13;
-                  -fx-font-weight: bold;"/>
+                <!-- Guest phone number input -->
+                <Label text="Phone Number"
+                       style="-fx-text-fill: #374151;
+                              -fx-font-family: System;
+                              -fx-font-size: 13;
+                              -fx-font-weight: bold;"/>
 
-    <TextField fx:id="phoneField"
-               promptText="Enter phone number"
-               maxWidth="Infinity"
-               style="-fx-font-size: 13;"/>
+                <TextField fx:id="phoneField"
+                           promptText="Enter phone number"
+                           maxWidth="Infinity"
+                           style="-fx-font-size: 13;"/>
 
-</VBox>
+            </VBox>
 
+            <!-- Separates guest information from room selection -->
             <Separator/>
 
             <!-- Room Selection -->
@@ -126,14 +139,17 @@
                           -fx-font-size: 16;
                           -fx-font-weight: bold;"/>
 
+            <!-- Grid for selecting a room and displaying its details -->
             <GridPane hgap="15.0" vgap="6.0">
 
+                <!-- Defines the three columns -->
                 <columnConstraints>
                     <ColumnConstraints hgrow="ALWAYS"/>
                     <ColumnConstraints hgrow="ALWAYS"/>
                     <ColumnConstraints hgrow="ALWAYS"/>
                 </columnConstraints>
 
+                <!-- Room selection label -->
                 <Label text="Room"
                        GridPane.columnIndex="0"
                        GridPane.rowIndex="0"
@@ -142,6 +158,7 @@
                               -fx-font-size: 13;
                               -fx-font-weight: bold;"/>
 
+                <!-- Room type label -->
                 <Label text="Room Type"
                        GridPane.columnIndex="1"
                        GridPane.rowIndex="0"
@@ -150,6 +167,7 @@
                               -fx-font-size: 13;
                               -fx-font-weight: bold;"/>
 
+                <!-- Price per night label -->
                 <Label text="Price per Night (SAR)"
                        GridPane.columnIndex="2"
                        GridPane.rowIndex="0"
@@ -158,6 +176,7 @@
                               -fx-font-size: 13;
                               -fx-font-weight: bold;"/>
 
+                <!-- ComboBox for choosing an available room -->
                 <ComboBox fx:id="roomComboBox"
                           promptText="Select room"
                           maxWidth="Infinity"
@@ -165,6 +184,7 @@
                           GridPane.rowIndex="1"
                           style="-fx-font-size: 13;"/>
 
+                <!-- Displays the selected room type -->
                 <TextField fx:id="roomTypeField"
                            promptText="Room type"
                            editable="false"
@@ -173,6 +193,7 @@
                            GridPane.rowIndex="1"
                            style="-fx-font-size: 13;"/>
 
+                <!-- Displays the room price per night -->
                 <TextField fx:id="priceField"
                            promptText="Price in SAR"
                            editable="false"
@@ -183,6 +204,7 @@
 
             </GridPane>
 
+            <!-- Separates room selection from booking dates -->
             <Separator/>
 
             <!-- Booking Dates -->
@@ -192,13 +214,16 @@
                           -fx-font-size: 16;
                           -fx-font-weight: bold;"/>
 
+            <!-- Grid for selecting check-in and check-out dates -->
             <GridPane hgap="15.0" vgap="6.0">
 
+                <!-- Defines the two date columns -->
                 <columnConstraints>
                     <ColumnConstraints hgrow="ALWAYS"/>
                     <ColumnConstraints hgrow="ALWAYS"/>
                 </columnConstraints>
 
+                <!-- Check-in date label -->
                 <Label text="Check-in Date"
                        GridPane.columnIndex="0"
                        GridPane.rowIndex="0"
@@ -207,6 +232,7 @@
                               -fx-font-size: 13;
                               -fx-font-weight: bold;"/>
 
+                <!-- Check-out date label -->
                 <Label text="Check-out Date"
                        GridPane.columnIndex="1"
                        GridPane.rowIndex="0"
@@ -215,11 +241,13 @@
                               -fx-font-size: 13;
                               -fx-font-weight: bold;"/>
 
+                <!-- DatePicker for the check-in date -->
                 <DatePicker fx:id="checkInDatePicker"
                             maxWidth="Infinity"
                             GridPane.columnIndex="0"
                             GridPane.rowIndex="1"/>
 
+                <!-- DatePicker for the check-out date -->
                 <DatePicker fx:id="checkOutDatePicker"
                             maxWidth="Infinity"
                             GridPane.columnIndex="1"
@@ -227,17 +255,20 @@
 
             </GridPane>
 
+            <!-- Separates booking dates from the total amount -->
             <Separator/>
 
             <!-- Total Amount -->
             <HBox alignment="CENTER_LEFT" spacing="10.0">
 
+                <!-- Label for the total booking cost -->
                 <Label text="Total Amount:"
                        style="-fx-text-fill: #1F3B57;
                               -fx-font-family: System;
                               -fx-font-size: 16;
                               -fx-font-weight: bold;"/>
 
+                <!-- Displays the calculated total amount -->
                 <Label fx:id="totalAmountLabel"
                        text="0.00 SAR"
                        style="-fx-text-fill: #B58B45;
@@ -247,10 +278,13 @@
 
             </HBox>
 
-
+              <!-- Push the action buttons to the bottom -->
+                     <Region VBox.vgrow="ALWAYS"/>
+        
             <!-- Action Buttons -->
             <HBox alignment="CENTER_RIGHT" spacing="10.0">
 
+                <!-- Button to calculate the total booking amount -->
                 <Button fx:id="calculateButton"
                         prefWidth="110.0"
                         text="Calculate"
@@ -262,6 +296,7 @@
                                -fx-background-radius: 6;
                                -fx-cursor: hand;"/>
 
+                <!-- Button to confirm the room booking -->
                 <Button fx:id="confirmBookingButton"
                         prefWidth="150.0"
                         text="Confirm Booking"
@@ -273,6 +308,7 @@
                                -fx-background-radius: 6;
                                -fx-cursor: hand;"/>
 
+                <!-- Button to clear all input fields -->
                 <Button fx:id="clearButton"
                         prefWidth="110.0"
                         text="Clear"
@@ -287,7 +323,7 @@
                                -fx-cursor: hand;"/>
                
 
-            </HBox>
+           </HBox>
 
         </VBox>
     </center>

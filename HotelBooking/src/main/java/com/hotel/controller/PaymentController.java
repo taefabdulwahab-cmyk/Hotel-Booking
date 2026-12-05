@@ -19,8 +19,10 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextArea;
+
 /**
  * Author: Taif Abdulwahab
+ * Controls the payment screen and handles payment operations.
  */
 
 public class PaymentController implements Initializable {
@@ -56,21 +58,25 @@ public class PaymentController implements Initializable {
     @FXML
     private Button findReservationButton;
 
-    // Current Reservation
+    // Store the currently selected reservation.
     private Reservation currentReservation;
-@FXML
-private TextArea paymentNotesField;
+
+    // Payment Notes
+    @FXML
+    private TextArea paymentNotesField;
+
+    // Initialize the payment screen and set up its controls.
     @Override
     public void initialize(URL url, ResourceBundle rb) {
 
-        // Add payment methods
+        // Add available payment methods to the ComboBox.
         paymentMethodComboBox.getItems().addAll(
                 "Cash",
                 "Credit Card",
                 "Debit Card"
         );
 
-        // Button actions
+        // Set actions for the payment buttons.
         findReservationButton.setOnAction(
                 event -> findReservation()
         );
@@ -83,6 +89,7 @@ private TextArea paymentNotesField;
                 event -> confirmPayment()
         );
 
+        // Return to the Dashboard screen.
         backButton.setOnAction(event -> {
 
             try {
@@ -99,11 +106,11 @@ private TextArea paymentNotesField;
             }
         });
 
-        // Initial form state
+        // Reset the form when the screen opens.
         clearForm();
     }
 
-    // Set reservation information from Room Booking
+    // Receive reservation information from the Room Booking screen.
     public void setReservation(Reservation reservation) {
 
         if (reservation == null) {
@@ -119,12 +126,13 @@ private TextArea paymentNotesField;
         loadReservationInformation(reservation);
     }
 
-    // Find reservation using Reservation ID
+    // Find a reservation using its ID.
     private void findReservation() {
 
         String reservationText =
                 reservationIdField.getText().trim();
 
+        // Check that the Reservation ID is not empty.
         if (reservationText.isEmpty()) {
 
             showAlert(
@@ -137,10 +145,12 @@ private TextArea paymentNotesField;
 
         int reservationId;
 
+        // Convert the entered ID into an integer.
         try {
 
             reservationId = Integer.parseInt(reservationText);
 
+            // Ensure that the Reservation ID is positive.
             if (reservationId <= 0) {
 
                 showAlert(
@@ -153,6 +163,7 @@ private TextArea paymentNotesField;
 
         } catch (NumberFormatException e) {
 
+            // Display an error if the entered ID is not a valid number.
             showAlert(
                     "Validation Error",
                     "Reservation ID must be a valid number."
@@ -161,7 +172,7 @@ private TextArea paymentNotesField;
             return;
         }
 
-        // Search in DataStore
+        // Search for the reservation in DataStore.
         Reservation foundReservation = null;
 
         for (Reservation reservation : DataStore.getReservations()) {
@@ -173,7 +184,7 @@ private TextArea paymentNotesField;
             }
         }
 
-        // Reservation not found
+        // Handle the case where the reservation does not exist.
         if (foundReservation == null) {
 
             currentReservation = null;
@@ -188,7 +199,7 @@ private TextArea paymentNotesField;
             return;
         }
 
-        // Reservation found
+        // Store the found reservation and display its information.
         currentReservation = foundReservation;
 
         loadReservationInformation(foundReservation);
@@ -199,13 +210,15 @@ private TextArea paymentNotesField;
         );
     }
 
-    // Load reservation information
+    // Load reservation details into the payment form.
     private void loadReservationInformation(Reservation reservation) {
 
+        // Display the Reservation ID.
         reservationIdField.setText(
                 String.valueOf(reservation.getReservationId())
         );
 
+        // Display the total reservation amount.
         amountField.setText(
                 String.format(
                         Locale.US,
@@ -218,12 +231,13 @@ private TextArea paymentNotesField;
 
         paymentMethodComboBox.getSelectionModel().clearSelection();
 
-        // Check payment status
+        // Check whether a payment already exists for this reservation.
         Payment existingPayment =
                 getPayment(reservation.getReservationId());
 
         if (existingPayment != null) {
 
+            // Display Paid status and existing payment details.
             paymentStatusLabel.setText("Paid");
 
             paymentStatusLabel.setStyle(
@@ -239,10 +253,12 @@ private TextArea paymentNotesField;
                     existingPayment.getPaymentMethod()
             );
 
+            // Disable the payment button if payment is already completed.
             confirmPaymentButton.setDisable(true);
 
         } else {
 
+            // Display Pending status if no payment exists.
             paymentStatusLabel.setText("Pending");
 
             paymentStatusLabel.setStyle(
@@ -254,7 +270,7 @@ private TextArea paymentNotesField;
         }
     }
 
-    // Get existing payment
+    // Find an existing payment using its Reservation ID.
     private Payment getPayment(int reservationId) {
 
         for (Payment payment : DataStore.getPayments()) {
@@ -265,12 +281,14 @@ private TextArea paymentNotesField;
             }
         }
 
+        // Return null if no payment is found.
         return null;
     }
 
-    // Confirm Payment
+    // Validate and confirm the payment.
     private void confirmPayment() {
 
+        // Ensure that a reservation has been selected.
         if (currentReservation == null) {
 
             showAlert(
@@ -284,6 +302,7 @@ private TextArea paymentNotesField;
         String paymentMethod =
                 paymentMethodComboBox.getValue();
 
+        // Check that a payment method has been selected.
         if (paymentMethod == null || paymentMethod.isEmpty()) {
 
             showAlert(
@@ -294,7 +313,7 @@ private TextArea paymentNotesField;
             return;
         }
 
-        // Check if payment already exists
+        // Prevent duplicate payments for the same reservation.
         if (getPayment(currentReservation.getReservationId()) != null) {
 
             paymentStatusLabel.setText("Paid");
@@ -309,9 +328,10 @@ private TextArea paymentNotesField;
             return;
         }
 
-        // Get reservation amount
+        // Get the total amount from the selected reservation.
         double amount = currentReservation.getTotalCost();
 
+        // Ensure that the payment amount is valid.
         if (amount <= 0) {
 
             showAlert(
@@ -322,27 +342,29 @@ private TextArea paymentNotesField;
             return;
         }
 
-        // Record actual payment date
+        // Record the actual date when the payment is made.
         LocalDate paymentDate = LocalDate.now();
 
-        // Generate payment ID
+        // Generate a unique Payment ID.
         int paymentId = DataStore.nextPaymentId();
 
-        String paymentNotes = paymentNotesField.getText().trim();//هنا*******
+        // Get additional payment notes entered by the employee.
+        String paymentNotes = paymentNotesField.getText().trim();
 
-Payment payment = new Payment(
-        paymentId,
-        currentReservation.getReservationId(),
-        amount,
-        paymentDate,
-        paymentMethod,
-        paymentNotes
-);
+        // Create a new Payment object.
+        Payment payment = new Payment(
+                paymentId,
+                currentReservation.getReservationId(),
+                amount,
+                paymentDate,
+                paymentMethod,
+                paymentNotes
+        );
 
-        // Save Payment
+        // Save the payment in DataStore.
         DataStore.addPayment(payment);
 
-        // Update Payment Information
+        // Update the payment date and status on the screen.
         paymentDateField.setText(paymentDate.toString());
 
         paymentStatusLabel.setText("Paid");
@@ -352,6 +374,7 @@ Payment payment = new Payment(
                 + "-fx-font-weight: bold;"
         );
 
+        // Disable the button to prevent another payment.
         confirmPaymentButton.setDisable(true);
 
         showAlert(
@@ -360,7 +383,7 @@ Payment payment = new Payment(
         );
     }
 
-    // Clear payment fields
+    // Clear all fields in the payment form.
     private void clearForm() {
 
         currentReservation = null;
@@ -368,10 +391,10 @@ Payment payment = new Payment(
         reservationIdField.clear();
 
         clearPaymentInformation();
-        
+
     }
 
-    // Clear payment information
+    // Reset payment details and restore the default status.
     private void clearPaymentInformation() {
 
         amountField.clear();
@@ -380,6 +403,7 @@ Payment payment = new Payment(
 
         paymentMethodComboBox.getSelectionModel().clearSelection();
 
+        // Reset the payment status to Pending.
         paymentStatusLabel.setText("Pending");
 
         paymentStatusLabel.setStyle(
@@ -388,10 +412,12 @@ Payment payment = new Payment(
         );
 
         confirmPaymentButton.setDisable(false);
-        paymentNotesField.clear(); //هنا************
+
+        // Clear additional payment notes.
+        paymentNotesField.clear();
     }
 
-    // Display alert messages
+    // Display an information alert with a title and message.
     private void showAlert(String title, String message) {
 
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
