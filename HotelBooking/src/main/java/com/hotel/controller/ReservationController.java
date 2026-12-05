@@ -1,8 +1,8 @@
-
 package com.hotel.controller;
 
 import com.hotel.App;
 import com.hotel.model.DataStore;
+import com.hotel.model.Payment;
 import com.hotel.model.Reservation;
 import com.hotel.model.Room;
 
@@ -11,6 +11,7 @@ import java.net.URL;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ResourceBundle;
+import java.util.stream.Collectors;
 
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.collections.FXCollections;
@@ -23,11 +24,12 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
 /**
- * Reservation Controller - manages hotel reservations.
- * Student: Shooq Mohammed Bawiyan
+ * Reservation Controller - manages hotel reservations. Student: Shooq Mohammed
+ * Bawiyan
  */
 public class ReservationController implements Initializable {
 
@@ -66,9 +68,13 @@ public class ReservationController implements Initializable {
     @FXML
     private DatePicker checkOutDatePicker;
 
+    // Payment notes display
+    @FXML
+    private TextArea paymentNotesArea;
+
     // Reservation data
-    private final ObservableList<Reservation> reservations =
-            FXCollections.observableArrayList();
+    private final ObservableList<Reservation> reservations
+            = FXCollections.observableArrayList();
 
     private FilteredList<Reservation> filteredReservations;
 
@@ -76,48 +82,52 @@ public class ReservationController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
 
-        reservationIdColumn.setCellValueFactory(data ->
-                new ReadOnlyObjectWrapper<>(
+        reservationIdColumn.setCellValueFactory(data
+                -> new ReadOnlyObjectWrapper<>(
                         data.getValue().getReservationId()));
 
-        guestIdColumn.setCellValueFactory(data ->
-                new ReadOnlyObjectWrapper<>(
+        guestIdColumn.setCellValueFactory(data
+                -> new ReadOnlyObjectWrapper<>(
                         data.getValue().getGuestId()));
 
-        roomColumn.setCellValueFactory(data ->
-                new ReadOnlyObjectWrapper<>(
+        roomColumn.setCellValueFactory(data
+                -> new ReadOnlyObjectWrapper<>(
                         data.getValue().getRoomNumber()));
 
-        checkInColumn.setCellValueFactory(data ->
-                new ReadOnlyObjectWrapper<>(
+        checkInColumn.setCellValueFactory(data
+                -> new ReadOnlyObjectWrapper<>(
                         data.getValue().getCheckInDate()));
 
-        checkOutColumn.setCellValueFactory(data ->
-                new ReadOnlyObjectWrapper<>(
+        checkOutColumn.setCellValueFactory(data
+                -> new ReadOnlyObjectWrapper<>(
                         data.getValue().getCheckOutDate()));
 
-        statusColumn.setCellValueFactory(data ->
-                new ReadOnlyObjectWrapper<>(
+        statusColumn.setCellValueFactory(data
+                -> new ReadOnlyObjectWrapper<>(
                         data.getValue().getStatus()));
 
-        totalColumn.setCellValueFactory(data ->
-                new ReadOnlyObjectWrapper<>(
+        totalColumn.setCellValueFactory(data
+                -> new ReadOnlyObjectWrapper<>(
                         data.getValue().getTotalCost()));
 
         // Load reservations
         reservations.setAll(DataStore.getReservations());
 
-        filteredReservations =
-                new FilteredList<>(reservations, r -> true);
+        filteredReservations
+                = new FilteredList<>(reservations, r -> true);
 
         reservationTable.setItems(filteredReservations);
 
+        // Payment notes are for display only
+        paymentNotesArea.setEditable(false);
+        paymentNotesArea.clear();
+
         // Search by reservation ID
         searchField.textProperty().addListener(
-                (obs, oldValue, newValue) ->
-                        searchReservations(newValue));
+                (obs, oldValue, newValue)
+                -> searchReservations(newValue));
 
-        // Show dates when a reservation is selected
+        // Show reservation details when selected
         reservationTable.getSelectionModel()
                 .selectedItemProperty()
                 .addListener((obs, oldValue, selected) -> {
@@ -128,11 +138,37 @@ public class ReservationController implements Initializable {
 
                         checkOutDatePicker.setValue(
                                 selected.getCheckOutDate());
+
+                        showPaymentNotes(selected);
+
                     } else {
                         checkInDatePicker.setValue(null);
                         checkOutDatePicker.setValue(null);
+                        paymentNotesArea.clear();
                     }
                 });
+    }
+
+    // Display payment notes for the selected reservation
+    private void showPaymentNotes(Reservation reservation) {
+
+        int reservationId = reservation.getReservationId();
+
+        String notes = DataStore.getPayments().stream()
+                .filter(payment
+                        -> payment.getReservationId() == reservationId)
+                .map(Payment::getPaymentNotes)
+                .filter(note
+                        -> note != null && !note.trim().isEmpty())
+                .map(String::trim)
+                .collect(Collectors.joining("\n\n"));
+
+        if (notes.isEmpty()) {
+            paymentNotesArea.setText(
+                    "No payment notes available.");
+        } else {
+            paymentNotesArea.setText(notes);
+        }
     }
 
     // Search reservations by ID
@@ -189,7 +225,7 @@ public class ReservationController implements Initializable {
         // Find the room
         Room room = DataStore.getRooms().stream()
                 .filter(r -> r.getRoomNumber()
-                        == selected.getRoomNumber())
+                == selected.getRoomNumber())
                 .findFirst()
                 .orElse(null);
 
@@ -301,6 +337,7 @@ public class ReservationController implements Initializable {
 
         checkInDatePicker.setValue(null);
         checkOutDatePicker.setValue(null);
+        paymentNotesArea.clear();
     }
 
     // Return to Dashboard

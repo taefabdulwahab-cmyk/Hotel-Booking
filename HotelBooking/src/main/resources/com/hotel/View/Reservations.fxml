@@ -1,9 +1,9 @@
-
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Region?>
@@ -20,8 +20,8 @@
 
         <!-- Reservations Table -->
         <TableView fx:id="reservationTable"
-                   layoutX="325.0" layoutY="195.0"
-                   prefHeight="220.0" prefWidth="630.0">
+                   layoutX="325.0" layoutY="205.0"
+                   prefHeight="210.0" prefWidth="630.0">
             <columns>
                 <TableColumn fx:id="reservationIdColumn"
                              prefWidth="95.0" text="Reservation ID" />
@@ -108,7 +108,7 @@
 
         <!-- Search Field -->
         <TextField fx:id="searchField"
-                   layoutX="325.0" layoutY="145.0"
+                   layoutX="325.0" layoutY="151.0"
                    prefHeight="35.0" prefWidth="300.0"
                    promptText="Search by reservation ID..."
                    style="-fx-text-fill: #374151; -fx-prompt-text-fill: #5B6474; -fx-background-color: #FFFFFF; -fx-border-color: #D1D5DB; -fx-border-radius: 4; -fx-background-radius: 4;">
@@ -117,9 +117,28 @@
             </font>
         </TextField>
 
+        <!-- Payment Notes Section -->
+        <Label layoutX="650.0" layoutY="119.0"
+               text="Payment Notes"
+               textFill="#1F3B57">
+            <font>
+                <Font name="System Bold" size="13.0" />
+            </font>
+        </Label>
+
+        <TextArea fx:id="paymentNotesArea"
+                  layoutX="650.0" layoutY="143.0"
+                  prefHeight="50.0" prefWidth="305.0"
+                  editable="false"
+                  wrapText="true"
+                  focusTraversable="false"
+                  promptText="Select a reservation to view notes..."
+                  style="-fx-control-inner-background: #F8FAFC; -fx-text-fill: #374151; -fx-border-color: #D1D5DB; -fx-border-radius: 4; -fx-background-radius: 4;" />
+
         <!-- Edit Section -->
         <Label layoutX="325.0" layoutY="430.0"
-               text="Edit Reservation" textFill="#1F3B57">
+               text="Edit Reservation"
+               textFill="#1F3B57">
             <font>
                 <Font name="System Bold" size="16.0" />
             </font>
